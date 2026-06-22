@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العالم للموبايل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFD600;
+    --yellow-dark: #F5C200;
+    --yellow-light: #FFF9D6;
+    --black: #1A1A1A;
+    --dark: #222222;
+    --white: #FFFFFF;
+    --gray: #F5F5F5;
+    --text-muted: #666666;
+    --border: rgba(255,214,0,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: var(--black);
+    border-bottom: 3px solid var(--yellow);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 900; font-size: 1.3rem;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: var(--yellow);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .logo span { color: var(--yellow); }
+  nav ul {
+    list-style: none; display: flex; gap: 28px; align-items: center;
+  }
+  nav ul a {
+    color: #ccc; text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.3s;
+  }
+  nav ul a:hover { color: var(--yellow); }
+  .nav-cta {
+    background: var(--yellow) !important;
+    color: var(--black) !important;
+    padding: 8px 22px; border-radius: 8px;
+    font-weight: 700 !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-stripe {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--yellow);
+  }
+  .hero-circle {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,214,0,0.12) 0%, transparent 70%);
+    left: -100px; top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 620px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,214,0,0.12);
+    border: 1px solid rgba(255,214,0,0.3);
+    padding: 6px 16px; border-radius: 20px;
+    font-size: 0.82rem; color: var(--yellow);
+    margin-bottom: 28px;
+  }
+  .hero-badge::before {
+    content: ''; width: 7px; height: 7px;
+    background: var(--yellow); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)}
+  }
+  .hero h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 900; line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 18px;
+  }
+  .hero h1 .yellow { color: var(--yellow); }
+  .hero .sub {
+    font-size: 1rem; color: #aaa;
+    line-height: 1.85; margin-bottom: 36px;
+    max-width: 520px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-main {
+    background: var(--yellow); color: var(--black);
+    padding: 14px 32px; border-radius: 10px;
+    font-weight: 800; font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(255,214,0,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-main:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,214,0,0.5); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 14px 32px; border-radius: 10px;
+    font-weight: 600; font-size: 1rem;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: border-color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  /* STATS */
+  .stats {
+    background: var(--yellow);
+    padding: 40px 5%;
+    display: flex; justify-content: center; gap: 0;
+  }
+  .stat-item {
+    flex: 1; text-align: center;
+    padding: 10px 20px;
+    border-left: 2px solid rgba(0,0,0,0.15);
+  }
+  .stat-item:last-child { border-left: none; }
+  .stat-num {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2.2rem; font-weight: 900;
+    color: var(--black); display: block;
+  }
+  .stat-label { font-size: 0.82rem; color: #444; font-weight: 600; margin-top: 2px; }
+
+  /* SERVICES */
+  .services { padding: 90px 5%; background: var(--gray); }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-tag {
+    display: inline-block;
+    background: var(--yellow); color: var(--black);
+    padding: 4px 18px; border-radius: 20px;
+    font-size: 0.82rem; font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .section-header h2 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(1.8rem,4vw,2.6rem); font-weight: 900;
+    margin-bottom: 10px;
+  }
+  .section-header p { color: var(--text-muted); font-size: 0.95rem; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 30px 26px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .service-card:hover {
+    border-color: var(--yellow);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(255,214,0,0.15);
+  }
+  .service-icon { font-size: 2.4rem; margin-bottom: 16px; display: block; }
+  .service-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+  .service-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; }
+
+  /* WHY US */
+  .why-us { padding: 90px 5%; background: var(--white); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .why-text h2 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(1.8rem,3.5vw,2.5rem); font-weight: 900;
+    margin-bottom: 16px;
+  }
+  .why-text > p { color: var(--text-muted); line-height: 1.8; margin-bottom: 30px; }
+  .features-list { display: flex; flex-direction: column; gap: 16px; }
+  .feature-item { display: flex; align-items: flex-start; gap: 14px; }
+  .feature-dot {
+    width: 22px; height: 22px; min-width: 22px;
+    background: var(--yellow); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 900; margin-top: 2px;
+  }
+  .feature-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+  .feature-item p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; }
+
+  .phone-showcase {
+    background: var(--black);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    border: 3px solid var(--yellow);
+    position: relative;
+    overflow: hidden;
+  }
+  .phone-showcase::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(255,214,0,0.08), transparent 60%);
+  }
+  .phone-big { font-size: 7rem; display: block; line-height: 1; margin-bottom: 20px; }
+  .brands-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .brand-tag {
+    background: rgba(255,214,0,0.12);
+    border: 1px solid rgba(255,214,0,0.3);
+    padding: 5px 14px; border-radius: 20px;
+    font-size: 0.78rem; color: #ccc;
+  }
+
+  /* CONTACT */
+  .contact { padding: 90px 5%; background: var(--black); }
+  .contact-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .contact-inner .section-tag { background: var(--yellow); }
+  .contact-inner h2 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(1.8rem,4vw,2.5rem); font-weight: 900;
+    color: var(--white); margin-bottom: 12px;
+  }
+  .contact-inner > p { color: #aaa; line-height: 1.8; }
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px; margin-top: 44px;
+  }
+  .contact-card {
+    background: #2a2a2a;
+    border: 2px solid rgba(255,214,0,0.15);
+    border-radius: 14px; padding: 26px 16px;
+    text-decoration: none; color: inherit;
+    display: block;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .contact-card:hover { border-color: var(--yellow); transform: translateY(-4px); }
+  .contact-card-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+  .contact-card h4 { font-size: 0.8rem; color: #888; margin-bottom: 6px; }
+  .contact-card p { font-size: 0.95rem; font-weight: 700; color: var(--white); }
+
+  /* SOCIAL */
+  .social-section {
+    background: var(--yellow);
+    padding: 50px 5%; text-align: center;
+  }
+  .social-section h3 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--black); margin-bottom: 6px;
+  }
+  .social-section p { color: #444; margin-bottom: 28px; font-size: 0.95rem; }
+  .social-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .social-btn {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--black); color: var(--white);
+    padding: 12px 28px; border-radius: 12px;
+    text-decoration: none; font-weight: 700; font-size: 0.95rem;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .social-btn:hover { transform: translateY(-3px); opacity: 0.9; }
+  .social-btn span { font-size: 1.3rem; }
+
+  /* FOOTER */
+  footer {
+    background: #111; padding: 30px 5%;
+    border-top: 3px solid var(--yellow);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 14px;
+  }
+  footer p { color: #555; font-size: 0.82rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .stats { flex-wrap: wrap; }
+    .stat-item { flex: 1 1 45%; border-left: none; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 16px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">📱</div>
+    <div>العالم <span>للموبايل</span></div>
+  </a>
+  <ul>
+    <li><a href="#services">خدماتنا</a></li>
+    <li><a href="#why">لماذا نحن</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+    <li><a href="tel:07742077422" class="nav-cta">اتصل الآن</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-circle"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-content">
+    <div class="hero-badge">مركز الصيانة التخصصي — العراق</div>
+    <h1>
+      مركز صيانة<br>
+      <span class="yellow">العالم للموبايل</span><br>
+      التخصصي
+    </h1>
+    <p class="sub">
+      لصيانة جميع أنواع النقال الحديث والقديم — بيع قطع غيار النقال والاكسسوارات وكل مايخص النقال جملة ومفرد.<br>
+      صيانة احترافية ✦ قطع أصلية ✦ ضمان على الصيانة
+    </p>
+    <div class="hero-btns">
+      <a href="tel:07742077422" class="btn-main">📞 اتصل بنا الآن</a>
+      <a href="https://wa.me/9647742077422" class="btn-outline">💬 واتساب</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <span class="stat-num">+5000</span>
+    <div class="stat-label">جهاز تم إصلاحه</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">+50</span>
+    <div class="stat-label">ماركة نتعامل معها</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">100%</span>
+    <div class="stat-label">ضمان على الصيانة</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">24h</span>
+    <div class="stat-label">إصلاح سريع</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div class="section-tag">خدماتنا</div>
+    <h2>كل ما يحتاجه موبايلك في مكان واحد</h2>
+    <p>نقدم خدمات شاملة للأفراد والتجار بأعلى معايير الجودة وأفضل الأسعار</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🔧</span>
+      <h3>صيانة الهواتف</h3>
+      <p>صيانة جميع أنواع النقال الحديث والقديم — شاشات، بطاريات، كاميرات، مشاكل الصوت والشبكة وجميع الأعطال.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⚙️</span>
+      <h3>قطع الغيار</h3>
+      <p>بيع قطع غيار النقال بجميع أنواعها وماركاتها — قطع أصلية وعالية الجودة بأسعار الجملة والمفرد.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💻</span>
+      <h3>البرمجة والسوفت</h3>
+      <p>برمجة متخصصة، تحديث نظام التشغيل، فلاش، إزالة الفيروسات، فك الشبكة، واستعادة البيانات المفقودة.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🎧</span>
+      <h3>الاكسسوارات</h3>
+      <p>بيع جميع اكسسوارات النقال — كفرات، شواحن، سماعات، واقيات شاشة، وكل مستلزمات الموبايل.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏪</span>
+      <h3>بيع الجملة والمفرد</h3>
+      <p>أسعار خاصة للتجار والمحلات — قطع غيار واكسسوارات بكميات كبيرة بأفضل أسعار السوق.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🛡️</span>
+      <h3>ضمان على الصيانة</h3>
+      <p>ضمان شامل على جميع خدمات الصيانة وقطع الغيار مع دعم فني مستمر لما بعد الخدمة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us" id="why">
+  <div class="why-grid">
+    <div class="why-text">
+      <div class="section-tag">لماذا تختارنا</div>
+      <h2>الخبرة والجودة في خدمة موبايلك</h2>
+      <p>نجمع بين الكفاءة الفنية العالية وأسعار الجملة لنقدم لك تجربة خدمة لا مثيل لها في صيانة الهواتف.</p>
+      <div class="features-list">
+        <div class="feature-item">
+          <div class="feature-dot">✓</div>
+          <div>
+            <h4>فنيون متخصصون</h4>
+            <p>كادر من المتخصصين ذوي الخبرة في إصلاح جميع أنواع الهواتف الحديثة والقديمة.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot">✓</div>
+          <div>
+            <h4>قطع أصلية مضمونة</h4>
+            <p>نستخدم فقط القطع الأصلية والمعتمدة مع ضمان كامل على جميع القطع المستبدلة.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot">✓</div>
+          <div>
+            <h4>أسعار جملة ومفرد</h4>
+            <p>أفضل الأسعار للأفراد والتجار — جملة ومفرد بجودة لا تحل على حساب السعر.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot">✓</div>
+          <div>
+            <h4>صيانة سريعة</h4>
+            <p>معظم الأعطال تُصلح في نفس اليوم حتى لا تبقى بدون جهازك طويلاً.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="phone-showcase">
+        <span class="phone-big">📱</span>
+        <div class="brands-row">
+          <span class="brand-tag">Apple</span>
+          <span class="brand-tag">Samsung</span>
+          <span class="brand-tag">Huawei</span>
+          <span class="brand-tag">Xiaomi</span>
+          <span class="brand-tag">OPPO</span>
+          <span class="brand-tag">Vivo</span>
+          <span class="brand-tag">Realme</span>
+          <span class="brand-tag">Nokia</span>
+          <span class="brand-tag">وغيرها</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-tag">تواصل معنا</div>
+    <h2>نحن هنا لخدمتك</h2>
+    <p>تواصل معنا الآن واحصل على استشارة مجانية وأفضل سعر في السوق</p>
+    <div class="contact-cards">
+      <a href="tel:07742077422" class="contact-card">
+        <span class="contact-card-icon">📞</span>
+        <h4>اتصل بنا</h4>
+        <p>07742077422</p>
+      </a>
+      <a href="https://wa.me/9647742077422" class="contact-card">
+        <span class="contact-card-icon">💬</span>
+        <h4>واتساب</h4>
+        <p>07742077422</p>
+      </a>
+      <a href="https://www.instagram.com/alalammo12" target="_blank" class="contact-card">
+        <span class="contact-card-icon">📸</span>
+        <h4>انستاغرام</h4>
+        <p>alalammo12</p>
+      </a>
+      <a href="https://www.tiktok.com/@alalammo12" target="_blank" class="contact-card">
+        <span class="contact-card-icon">🎵</span>
+        <h4>تيك توك</h4>
+        <p>alalammo12</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<div class="social-section">
+  <h3>تابعنا على السوشيال ميديا</h3>
+  <p>تابع آخر العروض والخدمات والمنتجات الجديدة</p>
+  <div class="social-links">
+    <a href="https://www.instagram.com/alalammo12" target="_blank" class="social-btn">
+      <span>📸</span> انستاغرام — alalammo12
+    </a>
+    <a href="https://www.tiktok.com/@alalammo12" target="_blank" class="social-btn">
+      <span>🎵</span> تيك توك — alalammo12
+    </a>
+    <a href="tel:07742077422" class="social-btn">
+      <span>📞</span> 07742077422
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo" style="color:white">
+    <div class="logo-icon">📱</div>
+    <div>العالم <span>للموبايل</span></div>
+  </a>
+  <p style="color:#555">© 2025 مركز الصيانة التخصصي — العالم للموبايل</p>
+  <p style="color:#555;font-size:0.8rem">صيانة · قطع غيار · برمجة · اكسسوارات · جملة ومفرد</p>
+</footer>
+
+</body>
+</html>
